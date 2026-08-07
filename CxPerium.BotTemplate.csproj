@@ -44,8 +44,12 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.13" />
-    <PackageReference Include="QSoft.CxPerium" Version="2.1.2" />
- 
+    <!-- LOKAL TEST: NuGet'teki QSoft.CxPerium 2.1.2 yerine calisma agacindaki SDK.
+         Multi-channel (ChannelContext) degisiklikleri burada. Yayina cikarken
+         asagidaki ProjectReference'i silip PackageReference'i geri acin. -->
+    <ProjectReference Include="..\cxframework-csharp\QSoft.CxPerium\QSoft.CxPerium.csproj" />
+    <!-- <PackageReference Include="QSoft.CxPerium" Version="2.1.2" /> -->
+
   </ItemGroup>
 
 
