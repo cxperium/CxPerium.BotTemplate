@@ -9,8 +9,14 @@ namespace CxPerium.BotTemplate.Dialogs
     ///   CxPerium.BotTemplate.Dialogs.MenuDialog
     ///
     /// Kullanicinin butona basmasiyla gelen cevap interactive/button_reply olarak
-    /// doner; Reply.Id degeri (menu_siparis / menu_destek) ile ayirt edilir.
+    /// doner; Reply.Id degeri (menu_kayit / menu_destek) ile ayirt edilir.
     /// CUSTOM kanalda da calisir — o kanalin capabilities.interactive degeri true.
+    ///
+    /// Butonlarin karsiliklari (panelde intent olarak tanimli olmali):
+    ///   ^menu_kayit$  -> CxPerium.BotTemplate.Dialogs.KayitDialog  (iki adimli
+    ///                    ad/soyad sorusu, wait action ornegi)
+    ///   ^menu_destek$ -> CxPerium.BotTemplate.Dialogs.DestekDialog (canli destege
+    ///                    aktarir)
     /// </summary>
     public class MenuDialog : BaseWhatsAppDialog, IWhatsAppDialog
     {
@@ -18,8 +24,8 @@ namespace CxPerium.BotTemplate.Dialogs
         {
             List<Button> buttons = new()
             {
-                new Button { Reply = new Reply { Id = "menu_siparis", Title = "Siparişlerim" } },
-                new Button { Reply = new Reply { Id = "menu_destek",  Title = "Destek" } },
+                new Button { Reply = new Reply { Id = "menu_kayit",  Title = "Ad Soyad Kaydı" } },
+                new Button { Reply = new Reply { Id = "menu_destek", Title = "Canlı Destek" } },
             };
 
             this.Messages.SendButtonMessage(
