@@ -1,61 +1,36 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
-  <PropertyGroup Label="Globals">
-  </PropertyGroup>
-
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
-    <LangVersion>latest</LangVersion>
-	<ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Files\**" />
-    <Compile Remove="Middleware\**" />
-    <Compile Remove="wwwroot\images\**" />
-    <Content Remove="Files\**" />
-    <Content Remove="Middleware\**" />
-    <Content Remove="wwwroot\images\**" />
-    <EmbeddedResource Remove="Files\**" />
-    <EmbeddedResource Remove="Middleware\**" />
-    <EmbeddedResource Remove="wwwroot\images\**" />
-    <None Remove="Files\**" />
-    <None Remove="Middleware\**" />
-    <None Remove="wwwroot\images\**" />
     <None Remove="private.pem" />
-    <None Remove="Properties\" />
+    <None Remove="Channels\" />
     <None Remove="Dialogs\" />
+    <None Remove="Business\" />
+    <None Remove="Dialogs\SubCategories\" />
   </ItemGroup>
-
+  <ItemGroup>
+    <Folder Include="Business\" />
+  </ItemGroup>
   <ItemGroup>
     <Content Remove="appsettings.json" />
   </ItemGroup>
-
   <ItemGroup>
-    <EmbeddedResource Include="appsettings.json" />
-    <EmbeddedResource Include="private.pem">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    <EmbeddedResource Include="appsettings.json" Condition="'$(ExcludeConfigFilesFromBuildOutput)'!='true'">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </EmbeddedResource>
+    <EmbeddedResource Include="private.pem" />
   </ItemGroup>
-
   <ItemGroup>
-    <Folder Include="Properties\" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="3.1.10" />
+    <PackageReference Include="NLog.Targets.Loki" Version="2.2.0" />
+    <PackageReference Include="QSoft.CxPerium" Version="3.5.6" />
   </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.13" />
-    <!-- LOKAL TEST: NuGet'teki QSoft.CxPerium 2.1.2 yerine calisma agacindaki SDK.
-         Multi-channel (ChannelContext) degisiklikleri burada. Yayina cikarken
-         asagidaki ProjectReference'i silip PackageReference'i geri acin. -->
-    <ProjectReference Include="..\cxframework-csharp\QSoft.CxPerium\QSoft.CxPerium.csproj" />
-    <!-- <PackageReference Include="QSoft.CxPerium" Version="2.1.2" /> -->
-
-  </ItemGroup>
-
-
-
-  <Import Project="PostDeployScripts\IncludeSources.targets" Condition="Exists('PostDeployScripts\IncludeSources.targets')" />
-  <Import Project="..\PostDeployScripts\IncludeSources.targets" Condition="Exists('..\PostDeployScripts\IncludeSources.targets')" />
-  <ProjectExtensions><VisualStudio><UserProperties /></VisualStudio></ProjectExtensions>
 
 </Project>

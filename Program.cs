@@ -1,8 +1,5 @@
-using Microsoft.AspNetCore.Builder;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-using QSoft.CxPerium.Core.Logging;
 using QSoft.CxPerium.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers().AddNewtonsoftJson();
@@ -15,8 +12,7 @@ if (app.Environment.IsDevelopment())
     app.UseDeveloperExceptionPage();
 }
 
-app
-    .UseDefaultFiles()
+app.UseDefaultFiles()
     .UseStaticFiles()
     .UseWebSockets()
     .UseRouting()
